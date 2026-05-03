@@ -1,0 +1,83 @@
+{
+  "name": "extension-ja-descriptions",
+  "displayName": "拡張機能の説明を日本語で表示",
+  "description": "Fetches VS Code Marketplace extension descriptions and shows a Japanese translation in a side panel.",
+  "version": "0.1.0",
+  "publisher": "local-tools",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:extension-ja-descriptions.translateById",
+    "onCommand:extension-ja-descriptions.translateInstalled"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension-ja-descriptions.translateById",
+        "title": "拡張機能の説明を日本語で表示: ID を入力"
+      },
+      {
+        "command": "extension-ja-descriptions.translateInstalled",
+        "title": "拡張機能の説明を日本語で表示: インストール済みから選択"
+      }
+    ],
+    "configuration": {
+      "title": "拡張機能の説明を日本語で表示",
+      "properties": {
+        "extensionJaDescriptions.translationProvider": {
+          "type": "string",
+          "enum": [
+            "myMemory",
+            "libreTranslate",
+            "custom"
+          ],
+          "default": "myMemory",
+          "description": "説明文の翻訳に使うサービス。custom は OpenAI 互換ではなく、下記のシンプルな POST JSON 形式を想定します。"
+        },
+        "extensionJaDescriptions.sourceLocale": {
+          "type": "string",
+          "default": "en",
+          "description": "翻訳元の言語コード。"
+        },
+        "extensionJaDescriptions.targetLocale": {
+          "type": "string",
+          "default": "ja",
+          "description": "翻訳先の言語コード。"
+        },
+        "extensionJaDescriptions.libreTranslateEndpoint": {
+          "type": "string",
+          "default": "https://libretranslate.com/translate",
+          "description": "LibreTranslate の /translate エンドポイント URL。"
+        },
+        "extensionJaDescriptions.libreTranslateApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "LibreTranslate で API キーが必要な場合に設定します。"
+        },
+        "extensionJaDescriptions.customEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "custom provider 用エンドポイント。POST JSON { \"q\": string, \"source\": string, \"target\": string } を受け、{ \"translatedText\": string } を返す想定です。"
+        },
+        "extensionJaDescriptions.customHeaders": {
+          "type": "object",
+          "default": {},
+          "description": "custom provider に付与する HTTP ヘッダー。API キーなどを指定できます。"
+        },
+        "extensionJaDescriptions.maxReadmeCharacters": {
+          "type": "number",
+          "default": 12000,
+          "minimum": 1000,
+          "maximum": 50000,
+          "description": "README のうち翻訳対象にする最大文字数。"
+        }
+      }
+    }
+  }
+}
